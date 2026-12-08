@@ -28,10 +28,11 @@ int main()
         write(1, prompt, sizeof(prompt) - 1);
 
         n = read(0, command, sizeof(command) - 1);
-
+        //for ctrl+d it's an empty command(n=0)
         if (n <= 0)
         {
             write(1, Bye, sizeof(Bye) - 1);
+            //The break is to get out of the loop and arrive to return 0 (finish the process)
             break;
         }
 
