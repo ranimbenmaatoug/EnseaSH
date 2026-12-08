@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 
 int main()
 {
@@ -13,9 +14,12 @@ int main()
     const char Bye[] = "Bye Bye..\n";
 
     char command[100];
-    char result[50];
+    char result[100];
     ssize_t n;
+    struct timespec start, end;
 
+    /*the 1 in write is for standard output stdout*/
+    /*the -1 in sizeof is to not count the '\0' IN THE END OF THE STRING*/
     write(1, welcome, sizeof(welcome) - 1);
     write(1, quit, sizeof(quit) - 1);
 
@@ -47,34 +51,57 @@ int main()
 
         pid_t pid = fork();
 
+        // Child
         if (pid == 0)
         {
             execlp(command, command, (char *)NULL);
             _exit(127);
         }
+
+        // Father
         else if (pid > 0)
         {
             int status;
 
+            clock_gettime(CLOCK_MONOTONIC, &start);
             waitpid(pid, &status, 0);
+            clock_gettime(CLOCK_MONOTONIC, &end);
+
+            // Calculation of execution time in seconds
+            double duration = (end.tv_sec - start.tv_sec)
+                            + (end.tv_nsec - start.tv_nsec) / 1000000000.0;
 
             // The child finished normally.
             if (WIFEXITED(status))
             {
+                // Extraction of the code the child finished with
                 int code = WEXITSTATUS(status);
-                snprintf(result, sizeof(result), "exit:%d\n", code);
+
+                snprintf(result, sizeof(result),
+                         "exit:%d | %.3f s\n", code, duration);
+
                 write(1, result, strlen(result));
             }
+
             // The child was killed by a signal.
             else if (WIFSIGNALED(status))
             {
+                // Extraction of the signal that killed the child
                 int signal = WTERMSIG(status);
-                snprintf(result, sizeof(result), "signal:%d\n", signal);
+
+                snprintf(result, sizeof(result),
+                         "signal:%d | %.3f s\n", signal, duration);
+
                 write(1, result, strlen(result));
             }
         }
-      
+        else
+        {
+            const char error[] = "Erreur fork.\n";
+            write(2, error, sizeof(error) - 1);
+        }
     }
 
     return 0;
 }
+
