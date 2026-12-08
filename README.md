@@ -110,8 +110,10 @@ Ci-dessous, une capture d'écran de l'exécution du code:
 
 ## Conclusion
 
-Les trois premières questions nous ont permis de mettre en place les bases de notre mini-shell.
+Les cinq premières questions nous ont permis de mettre en place les bases de notre mini-shell.
 
-Nous avons appris à afficher des informations dans le terminal, à lire et exécuter des commandes simples grâce à la création de processus, ainsi qu'à gérer la sortie du programme.
+Nous avons appris à afficher des informations dans le terminal, à lire et exécuter des commandes simples grâce à la création de processus, ainsi qu'à gérer la sortie du programme avec la commande `exit` ou le raccourci Ctrl+D.
 
-Ces fonctionnalités constituent la base nécessaire pour ajouter progressivement des fonctionnalités plus avancées au shell.
+Nous avons ensuite ajouté l'affichage du code de retour des commandes exécutées, puis la mesure de leur temps d'exécution à l'aide de la fonction `clock_gettime()`.
+
+Ces fonctionnalités constituent une base solide pour notre mini-shell et nous permettent d'aborder les prochaines étapes, qui consistent à gérer des commandes plus complexes, notamment avec des arguments, des redirections et des tubes.
