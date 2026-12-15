@@ -2,29 +2,28 @@
  * Question 3: Shell exit handling.
  * Allows the user to exit the shell by typing "exit" or
  * pressing Ctrl+D (end-of-file).
- * Displays a goodbye message before terminating the shell.
- * with the function read that returns the number of octet read 
+ * The read() function returns the number of bytes read.
  */
+
 #include <unistd.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <stdlib.h>
 #include <string.h>
 
 void Q3()
 {
     char command[100];
-    char Bye[]="Bye Bye..\n";
+    char Bye[] = "Bye Bye..\n";
     ssize_t n;
 
-    while(1)
+    while (1)
     {
+        const char prompt[] = "enseash % ";
+        write(1, prompt, sizeof(prompt) - 1);
 
-    n=read(0,command,sizeof(command)-1);
+        n = read(0, command, sizeof(command) - 1);
 
-        if(n<=0)
+        if (n <= 0)
         {
-            write(1,Bye,sizeof(Bye)-1);
+            write(1, Bye, sizeof(Bye) - 1);
             break;
         }
 
@@ -33,11 +32,10 @@ void Q3()
         else
             command[n] = '\0';
 
-        if(strncmp(command,"exit",5)==0)
+        if (strncmp(command, "exit", 5) == 0)
         {
-            write(1,Bye,sizeof(Bye)-1);
+            write(1, Bye, sizeof(Bye) - 1);
             break;
         }
-
     }
 }
