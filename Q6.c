@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
-
+#include "fct.h"
 /*
  * Question 6: Execute commands with arguments.
  * Uses strtok() to separate the command from its arguments with the delimeter " "
@@ -19,6 +19,7 @@ void Q6(void)
     char *args[20];
     ssize_t n;
     int i;
+    int status;
 
 
     while (1)
@@ -59,7 +60,8 @@ void Q6(void)
         }
         else if (pid > 0)
         {
-            waitpid(pid, &status, 0);
+            waitpid(pid,&status,0);
+            }
 
     }
 }

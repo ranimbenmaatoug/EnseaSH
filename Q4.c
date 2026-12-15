@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-
+#include "fct.h"
 /*
  * Question 4: Display the exit status of the previous command.
  * Displays the exit code or signal number directly in the shell prompt.

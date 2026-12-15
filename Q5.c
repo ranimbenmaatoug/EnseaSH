@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include "fct.h"
 
 /*
  * Question 5: Measure the execution time of a command.

@@ -2,6 +2,7 @@
 
 
 #include<unistd.h>
+#include "fct.h"
 void Q1(){
   const char welcome []="Bienvenue dans le Shell ENSEA.\n";
   const char quit []="Pour quitter, tapez 'exit'.\n";

@@ -7,7 +7,7 @@
 
 #include <unistd.h>
 #include <string.h>
-
+#include "fct.h"
 void Q3()
 {
     char command[100];
