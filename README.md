@@ -105,8 +105,96 @@ Nous utilisons ensuite snprintf() pour afficher le code de retour de la commande
 Ci-dessous, une capture d'écran de l'exécution du code:
 
 <img width="815" height="206" alt="image" src="https://github.com/user-attachments/assets/cc9c33de-5d23-4c44-9072-d871d64dd29d" />
+## Question 6 : Exécution des commandes avec arguments
+
+### Objectif
+L'objectif de cette question est de permettre au shell d'exécuter des commandes accompagnées d'arguments.
+
+### Implémentation
+Pour exécuter des commandes avec arguments, nous utilisons :
+
+- `strtok()` : permet de séparer la commande et ses différents arguments.
+- `execvp()` : permet d'exécuter la commande avec ses arguments.
+- `fork()` : permet de créer un processus fils.
+- `waitpid()` : permet au processus père d'attendre la fin du processus fils.
+
+Les arguments sont stockés dans un tableau de chaînes de caractères appelé `args`.
+
+### Test effectué
+
+Nous avons testé le shell avec la commande suivante :
+
+```bash
+ls -l
+```
+
+La commande s'est exécutée correctement et a affiché la liste détaillée des fichiers et des dossiers du répertoire courant.
+<img width="820" height="504" alt="image" src="https://github.com/user-attachments/assets/d7f939a3-e6a3-42b4-84c1-fba56f9700f0" />
 
 
+### Résultat
+Le shell peut maintenant exécuter des commandes avec arguments, contrairement aux questions précédentes où seules les commandes simples sans arguments étaient prises en charge.
+
+## Question 7 : Redirection des entrées et des sorties
+
+### Objectif
+
+L'objectif de cette question est de permettre au shell de gérer les redirections des entrées et des sorties standard à l'aide des opérateurs `>` et `<`.
+
+### Implémentation
+
+Pour réaliser les redirections, nous utilisons les fonctions suivantes :
+
+- `open()` : ouvre un fichier en lecture ou en écriture.
+- `dup2()` : redirige l'entrée ou la sortie standard vers un fichier.
+- `close()` : ferme le descripteur de fichier après la redirection.
+- `execvp()` : exécute la commande après la mise en place des redirections.
+
+Les redirections sont effectuées dans le processus fils, avant l'exécution de la commande.
+
+### Tests effectués
+
+**1. Redirection de la sortie avec `>`**
+
+```bash
+ls -l > essai.txt
+```
+<img width="716" height="490" alt="image" src="https://github.com/user-attachments/assets/bf5978b5-c977-40bd-b5ec-eb3dd384e277" />
+
+Cette commande redirige le résultat de `ls -l` vers le fichier `essai.txt`.
+
+Le fichier contient alors la liste détaillée des fichiers et des dossiers du répertoire courant.
+
+**2. Redirection de l'entrée avec `<`**
+
+```bash
+wc -c < essai.txt
+
+```
+<img width="716" height="126" alt="image" src="https://github.com/user-attachments/assets/7826e143-9f7e-461f-aa0c-db0021bbedad" />
+
+
+Cette commande utilise le fichier `essai.txt` comme entrée standard de `wc -c`.
+
+Le résultat obtenu est :
+
+```text
+870
+```
+
+Cela signifie que le fichier contient 870 octets.
+
+Nous avons également vérifié le contenu du fichier avec :
+
+```bash
+cat essai.txt
+```
+
+### Résultat
+
+Le shell prend désormais en charge les redirections simples des entrées et des sorties standard.
+
+Il est possible d'enregistrer le résultat d'une commande dans un fichier avec `>` et d'utiliser le contenu d'un fichier comme entrée d'une commande avec `<`.
 
 ## Conclusion
 
