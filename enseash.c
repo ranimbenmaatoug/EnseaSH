@@ -52,12 +52,23 @@ int main()
         pid_t pid = fork();
 
         // Child
-        if (pid == 0)
+
+    if (pid == 0)
         {
-            execlp(command, command, (char *)NULL);
-            _exit(127);
+      char *args[20];
+      int i = 0;
+
+      args[i] = strtok(command, " ");
+
+      while (args[i] != NULL)
+        {
+          i++;
+          args[i] = strtok(NULL, " ");
         }
 
+      execvp(args[0], args);
+      _exit(127);
+    }
         // Father
         else if (pid > 0)
         {
