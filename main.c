@@ -6,7 +6,7 @@ int main(void)
 {
     int choice;
 
-    write(1, "Choose a question (1-6): ", 25);
+    write(1, "Choose a question (1-7): ", 25);
 
     scanf("%d", &choice);
 
@@ -34,6 +34,9 @@ int main(void)
 
         case 6:
             Q6();
+            break;
+        case 7:
+            Q7();
             break;
 
         default:

@@ -6,5 +6,6 @@ void Q3(void);
 void Q4(void);
 void Q5(void);
 void Q6(void);
+void Q7(void);
 
 
